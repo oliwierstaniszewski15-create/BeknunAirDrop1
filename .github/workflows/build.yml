@@ -1,0 +1,36 @@
+
+name: BeknunAirDrop Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: BeknunAirDrop-1.0.0
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: BeknunAirDrop-1.0.0/pom.xml
+
+      - name: Build plugin
+        run: mvn clean package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeknunAirDrop
+          path: BeknunAirDrop-1.0.0/target/*.jar
