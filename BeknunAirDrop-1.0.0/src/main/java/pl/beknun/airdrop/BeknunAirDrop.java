@@ -152,12 +152,66 @@ public final class BeknunAirDrop extends JavaPlugin implements Listener, Command
                 "%y%", String.valueOf(chestLocation.getBlockY()),
                 "%z%", String.valueOf(chestLocation.getBlockZ())));
     }
+  private void spawnWave() {
+    List<Map<?, ?>> waves = getConfig().getMapList("drop.waves");
 
-    private void spawnWave() {
-        List<?> waves = getConfig().getList("drop.waves");
-        if (waves == null || nextWave >= waves.size()) {
-            unlockChest();
-            return;
+    if (waves.isEmpty() || nextWave >= waves.size()) {
+        getLogger().warning("No more guardian waves available. Chest remains locked.");
+        return;
+    }
+
+    int total = waves.size();
+
+    if (nextWave == 0) {
+        broadcast("incoming", Map.of());
+    } else {
+        broadcast("wave", Map.of(
+            "%wave%", String.valueOf(nextWave + 1),
+            "%total%", String.valueOf(total)
+        ));
+    }
+
+    Map<?, ?> wave = waves.get(nextWave);
+    nextWave++;
+
+    int min = Math.max(1, getConfig().getInt("drop.guard-radius-min", 5));
+    int max = Math.max(min, getConfig().getInt("drop.guard-radius-max", 10));
+
+    int spawned = 0;
+
+    for (Map.Entry<?, ?> entry : wave.entrySet()) {
+        String typeName = String.valueOf(entry.getKey());
+
+        EntityType type;
+        try {
+            type = EntityType.valueOf(typeName.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            getLogger().warning("Unknown guardian: " + typeName);
+            continue;
+        }
+
+        if (type == EntityType.CREEPER || !type.isAlive()) {
+            continue;
+        }
+
+        int amount = entry.getValue() instanceof Number number
+            ? Math.max(0, number.intValue())
+            : 0;
+
+        for (int i = 0; i < amount; i++) {
+            spawnGuardian(type, min, max);
+            spawned++;
+        }
+    }
+
+    getLogger().info("LootGuardian wave " + nextWave
+        + "/" + total + " spawned: " + spawned);
+
+    if (spawned == 0 || guardianIds.isEmpty()) {
+        getLogger().severe("No LootGuardians spawned! Chest remains locked.");
+    }
+}
+  
         }
         int total = waves.size();
         if (nextWave == 0) broadcast("incoming", Map.of());
