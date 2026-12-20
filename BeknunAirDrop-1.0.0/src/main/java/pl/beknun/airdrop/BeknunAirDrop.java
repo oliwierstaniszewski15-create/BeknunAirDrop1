@@ -212,32 +212,7 @@ public final class BeknunAirDrop extends JavaPlugin implements Listener, Command
     }
 }
   
-        }
-        int total = waves.size();
-        if (nextWave == 0) broadcast("incoming", Map.of());
-        else broadcast("wave", Map.of("%wave%", String.valueOf(nextWave + 1), "%total%", String.valueOf(total)));
-
-        ConfigurationSection wave = getConfig().getConfigurationSection("drop.waves." + nextWave);
-        nextWave++;
-        if (wave == null) {
-            spawnWave();
-            return;
-        }
-
-        int min = Math.max(1, getConfig().getInt("drop.guard-radius-min", 5));
-        int max = Math.max(min, getConfig().getInt("drop.guard-radius-max", 10));
-        for (String typeName : wave.getKeys(false)) {
-            EntityType type;
-            try {
-                type = EntityType.valueOf(typeName.toUpperCase(Locale.ROOT));
-            } catch (IllegalArgumentException ignored) {
-                getLogger().warning("Unknown LootGuardian entity type: " + typeName);
-                continue;
-            }
-            if (type == EntityType.CREEPER || !type.isAlive()) continue;
-            int amount = Math.max(0, wave.getInt(typeName));
-            for (int i = 0; i < amount; i++) spawnGuardian(type, min, max);
-        }
+       
     }
 
     private void spawnGuardian(EntityType type, int min, int max) {
