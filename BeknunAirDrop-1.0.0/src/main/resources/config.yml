@@ -1,0 +1,176 @@
+# BeknunAirDrop - Paper 1.21.11 / Java 21
+# Schedule uses the server machine's local timezone.
+schedule:
+  enabled-days:
+    - FRIDAY
+    - SATURDAY
+    - SUNDAY
+  start: "06:00"
+  end: "19:00"
+  interval-minutes: 30
+  check-every-seconds: 15
+
+spawn:
+  world: ""
+  x: 0.0
+  y: 80.0
+  z: 0.0
+  min-radius: 30
+  max-radius: 70
+
+drop:
+  guard-radius-min: 5
+  guard-radius-max: 10
+  chest-protected: true
+  waves:
+    - ZOMBIE: 4
+      SKELETON: 2
+      SPIDER: 1
+    - ZOMBIE: 5
+      SKELETON: 3
+      SPIDER: 2
+    - ZOMBIE: 7
+      SKELETON: 3
+      SPIDER: 2
+
+performance:
+  particles-per-burst: 28
+  guard-check-every-ticks: 40
+  cancel-event-if-server-empty: true
+
+loot:
+  rolls-per-chest: 5
+  # The weights below total exactly 100. Every slot is rolled independently.
+  entries:
+    - id: stone_sword
+      chance: 6
+      material: STONE_SWORD
+      amount: 1
+      name: "&fStone Sword"
+      enchantments: ["SHARPNESS:1"]
+    - id: chainmail_set
+      chance: 5
+      material: CHAINMAIL_CHESTPLATE
+      amount: 1
+      name: "&7Chainmail Chestplate"
+    - id: bow
+      chance: 5
+      material: BOW
+      amount: 1
+      name: "&fBow"
+    - id: crossbow
+      chance: 5
+      material: CROSSBOW
+      amount: 1
+      name: "&fCrossbow"
+    - id: iron_sword
+      chance: 5
+      material: IRON_SWORD
+      amount: 1
+      name: "&fIron Sword"
+    - id: iron_set
+      chance: 5
+      material: IRON_CHESTPLATE
+      amount: 1
+      name: "&fIron Chestplate"
+    - id: multishot_crossbow
+      chance: 4
+      material: CROSSBOW
+      amount: 1
+      name: "&fMultishot Crossbow"
+      enchantments: ["MULTISHOT:1"]
+    - id: power_infinity_bow
+      chance: 3
+      material: BOW
+      amount: 1
+      name: "&6Power II + Infinity Bow"
+      enchantments: ["POWER:2", "INFINITY:1"]
+    - id: diamond_set
+      chance: 3
+      material: DIAMOND_CHESTPLATE
+      amount: 1
+      name: "&bDiamond Chestplate"
+    - id: diamond_sword
+      chance: 4
+      material: DIAMOND_SWORD
+      amount: 1
+      name: "&bDiamond Sword"
+    - id: golden_apples
+      chance: 8
+      material: GOLDEN_APPLE
+      amount: 4
+      name: "&6Golden Apples"
+    - id: enchanted_golden_apple
+      chance: 3
+      material: ENCHANTED_GOLDEN_APPLE
+      amount: 1
+      name: "&6Enchanted Golden Apple"
+    - id: potions
+      chance: 10
+      material: POTION
+      amount: 2
+      name: "&dRandom Potions"
+    - id: water_bucket
+      chance: 6
+      material: WATER_BUCKET
+      amount: 1
+      name: "&bWater Bucket"
+    - id: lava_bucket
+      chance: 4
+      material: LAVA_BUCKET
+      amount: 1
+      name: "&cLava Bucket"
+    - id: stone_pickaxe
+      chance: 4
+      material: STONE_PICKAXE
+      amount: 1
+      name: "&fStone Pickaxe"
+    - id: iron_pickaxe
+      chance: 4
+      material: IRON_PICKAXE
+      amount: 1
+      name: "&fIron Pickaxe"
+    - id: diamond_pickaxe
+      chance: 3
+      material: DIAMOND_PICKAXE
+      amount: 1
+      name: "&bDiamond Pickaxe"
+    - id: stone_axe
+      chance: 4
+      material: STONE_AXE
+      amount: 1
+      name: "&fStone Axe"
+    - id: iron_axe
+      chance: 4
+      material: IRON_AXE
+      amount: 1
+      name: "&fIron Axe"
+    - id: diamond_axe
+      chance: 3
+      material: DIAMOND_AXE
+      amount: 1
+      name: "&bDiamond Axe"
+    - id: beknun_boomrod
+      chance: 2
+      material: FISHING_ROD
+      amount: 1
+      name: "&c&lBEKNUN BOOMROD"
+      lore:
+        - "&7Special Olicraft reward"
+        - "&cIntegration with BeknunBoomRod is still required"
+
+messages:
+  spawned: "&6AIR DROP HAS SPAWNED! &fLOCATION: X: %x% Y: %y% Z: %z%"
+  incoming: "&c⚠ LOOTGUARDIANS INCOMING!"
+  wave: "&6🔥 WAVE %wave%/%total%!"
+  defeated: "&a✅ ALL LOOTGUARDIANS DEFEATED!"
+  unlocked: "&e📦 AIRDROP UNLOCKED!"
+  no-spawn: "&cAirDrop spawn is not configured. Use /airdrop setspawn."
+  no-player: "&7No players online. AirDrop skipped."
+  started: "&aAirDrop started."
+  stopped: "&cAirDrop stopped."
+  already-running: "&cAn AirDrop is already active."
+  not-running: "&cNo active AirDrop."
+  setspawn: "&aAirDrop center saved at your current location."
+  reloaded: "&aBeknunAirDrop configuration reloaded."
+  status: "&eBeknunAirDrop: %status%"

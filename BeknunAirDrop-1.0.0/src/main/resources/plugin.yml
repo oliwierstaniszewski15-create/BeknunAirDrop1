@@ -1,0 +1,15 @@
+name: BeknunAirDrop
+version: 1.0.0
+main: pl.beknun.airdrop.BeknunAirDrop
+api-version: '1.21'
+author: Beknun
+description: Scheduled AirDrop events for Olicraft.
+commands:
+  airdrop:
+    description: BeknunAirDrop administration
+    usage: /airdrop <setspawn|start|stop|reload|status>
+    permission: beknunairdrop.admin
+permissions:
+  beknunairdrop.admin:
+    description: Allows managing BeknunAirDrop
+    default: op
